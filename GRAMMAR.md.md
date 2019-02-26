@@ -5,10 +5,15 @@
 Start := Source 
 Source := SourcePart* 
 
-SourcePart := ExportDefinition | FunctionDefinition | GeneralDecleration | UserDefinedTypeDefinition | InitialExecutionBody 
+SourcePart := ExportDefinition | 
+              FunctionDefinition |
+              GeneralDecleration | 
+              UserDefinedTypeDefinition | 
+              InitialExecutionBody 
 
 ExportDefinition := 'exp' Exportable 
-Exportable := FunctionDefinition | GeneralDecleration 
+Exportable := FunctionDefinition | 
+              GeneralDecleration 
 
 FunctionDefinition := FunctionName FunctionInput FunctionOutput FunctionBody 
 FunctionName := 'fun' Identifier 
@@ -22,7 +27,9 @@ OutputList := Output (',' Output)*
 Output := Typename 
 
 GeneralDecleration := 'dec' GeneralDefinition 
-GeneralDefinition := ListDefinition | DictionaryDefinition | NewVariableDefinition 
+GeneralDefinition := ListDefinition | 
+                     DictionaryDefinition | 
+                     NewVariableDefinition 
 ListDefinition := 'list' Identifier '=' Expression 
 DictionaryDefinition := ''dictionary' Identifier '=' Expression
 NewVariableDefinition := Variable '=' Expression 
@@ -36,20 +43,38 @@ InitialExecutionBody := 'start' 'Block
 
 Block := '{' Statement* '}' 
 
-Statement := IfStatement | Block | ReturnStatement | General Decleration | ExpressionStatement
+Statement := IfStatement | 
+             Block | 
+             ReturnStatement | 
+             GeneralDecleration |
+             ExpressionStatement
 IfStatement := 'if' Expression Block 'else' Block 
 ExpressionStatement := Expression 
 ReturnStatement := 'return' Expression 
 
-Expression := NewExpression | ArrayExpression | BinaryExpression | MemberAccess | FunctionCall | '!' Expression | '**' Expression | ('*' | '/' | '%') Expression | ('+' | '-') Expression| ('>' | '<' | '>=' | '<=') Expression | ('==' | '!=') Expression| 'and' Expression | 'or' Expression | Assignment | PrimaryExpression 
+Expression := NewExpression | 
+              ArrayExpression | 
+              BinaryExpression | 
+              MemberAccess | 
+              FunctionCall | 
+              '!' Expression | 
+              '**' Expression | 
+              ('*' | '/' | '%') Expression | 
+              ('+' | '-') Expression | 
+              ('>' | '<' | '>=' | '<=') Expression | 
+              ('==' | '!=') Expression| 
+              'and' Expression | 
+              'or' Expression | 
+              Assignment | 
+              PrimaryExpression 
 
 NewExpression := New New := ListLiteral | DictionaryLiteral
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
-
 BinaryExpression := '|' Expression* '|'
 
-MemberAccess := AttributeAccess | MethodAccess 
+MemberAccess := AttributeAccess | 
+                MethodAccess 
 AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
 
 FunctionCall := '(' [Expression] (',' Expression)*')' 
@@ -57,10 +82,13 @@ FunctionCall := '(' [Expression] (',' Expression)*')'
 Assignment := '=' Expression
 
 PrimaryExpression := Primary 
+Primary := BooleanLiteral | 
+           NumberLiteral | 
+           StringLiteral | 
+           Identifier 
 
-Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier 
-
-BooleanLiteral := 'true' | 'false' 
+BooleanLiteral := 'true' | 
+                  'false' 
 DictionaryLiteral := '{' [DictionaryItem (',' DictionaryItem)] '}' 
 DictionaryItem := Identifier ':' Identifier 
 ListLiteral := '[' [ListItem (',' ListItem)] ']' 
@@ -71,5 +99,9 @@ Decimal := [0-9]+.[0-9]+
 StringLiteral := "' ([^"\r\n\] | '\' .)* '"' 
 ByteLiteral := [a-zA-Z] or other special chars
 Identifier := [a-zA-Z] [a-zA-Z_0-9]* 
-Typename := 'bool' | 'str' | 'int' | 'flt' | 'void' 
+Typename := 'bool' | 
+            'str' | 
+            'int' | 
+            'flt' | 
+            'void' 
 ```
