@@ -121,5 +121,6 @@ Typename := 'bool' |
             'str' | 
             'int' | 
             'flt' | 
-            'void' 
+            'void' |
+            Identifier
 ```
