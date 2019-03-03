@@ -68,7 +68,9 @@ Expression := NewExpression |
               Assignment | 
               PrimaryExpression 
 
-NewExpression := New New := ListLiteral | DictionaryLiteral | UserDefinedType
+NewExpression := New 
+
+New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
 
