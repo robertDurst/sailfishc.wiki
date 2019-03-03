@@ -1,6 +1,8 @@
 # Grammar
 **Update 2/26/19:** While this is a work in progress, it is closer to freezing for a point release as I move from the parser to semantic analyzer.
 
+**Update 3/3/19:** Still WIP as it becomes clear that, in attempt to write the TypeChecker, some of the previous grammar was nonsensical.
+
 ```
 Start := Source 
 Source := SourcePart* 
