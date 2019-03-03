@@ -33,9 +33,9 @@ GeneralDefinition := ListDefinition |
                      DictionaryDefinition | 
                      NewVariableDefinition 
 
-ListDefinition := 'list' Identifier '<[' Typename ']>' '=' Expression 
-DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' '=' Expression
-NewVariableDefinition := Variable '=' Expression 
+ListDefinition := 'list' Identifier '<[' Typename ']>' '=' ExpressionStatement 
+DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' '=' ExpressionStatement
+NewVariableDefinition := Variable '=' ExpressionStatement 
 
 Variable := TypeName Identifier 
 
@@ -53,34 +53,8 @@ Statement := IfStatement |
              GeneralDecleration |
              ExpressionStatement
 IfStatement := 'if' Expression Block 'else' Block 
-ExpressionStatement := Expression 
+ExpressionStatement := BinaryExpression
 ReturnStatement := 'return' Expression 
-
-Expression := NewExpression | 
-              ArrayExpression | 
-              GroupingExpression | 
-              MemberAccess | 
-              FunctionCall | 
-              UnaryExpression |
-              BinaryExpression
-              
-NewExpression := New 
-New := ListLiteral | DictionaryLiteral | UserDefinedType
-
-UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
-
-ArrayExpression := '[' Expression (',' Expression)* ']' 
-GroupingExpression := '|' Expression* '|'
-
-MemberAccess := AttributeAccess | 
-                MethodAccess 
-AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
-
-FunctionCall := '(' [Expression] (',' Expression)*')' 
-
-UnaryExpression := Negation
-
-Negation := '!' Expression
 
 BinaryExpression := Exponentiation |
                     MultDivMod |
@@ -88,8 +62,7 @@ BinaryExpression := Exponentiation |
                     Comparison |
                     Equivalence |
                     LogicalComparison |
-                    Assignment |
-                    PrimaryExpression
+                    Assignment 
 
 Exponentiation := Expression '**' Expression
 MultDivMod := Expression ['*' | '/' | '%'] Expression
@@ -98,6 +71,33 @@ Comparison := Expression ['<', '<=', '>', '>='] Expression
 Equivalence := Expression ['!=', '=='] Expression
 LogicalComparison := Expression ['and' | 'or'] Expression
 Assignment := Expression '=' Expression
+
+Expression := NewExpression | 
+              ArrayExpression | 
+              GroupingExpression | 
+              MemberAccess | 
+              FunctionCall | 
+              UnaryExpression |
+              PrimaryExpression
+              
+NewExpression := New 
+New := ListLiteral | DictionaryLiteral | UserDefinedType
+
+UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
+
+ArrayExpression := '[' Expression (',' Expression)* ']' 
+GroupingExpression := '|' ExpressionStatement* '|'
+
+MemberAccess := AttributeAccess | 
+                MethodAccess 
+AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
+
+FunctionCall := '(' [ExpressionStatement] (',' ExpressionStatement)*')' 
+
+UnaryExpression := Negation
+
+Negation := '!' Expression
+
 PrimaryExpression := Primary
 
 Primary := BooleanLiteral | 
