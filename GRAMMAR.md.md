@@ -93,7 +93,8 @@ GroupingExpression := '|' ExpressionStatement* '|'
 
 MemberAccess := AttributeAccess | 
                 MethodAccess 
-AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
+AttributeAccess := '.' Identifier 
+MethodAccess := '...' Identifier FunctionCall
 
 FunctionCall := '(' [Identifier] (',' Identifier)*')' 
 
