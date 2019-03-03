@@ -92,7 +92,7 @@ MemberAccess := AttributeAccess |
                 MethodAccess 
 AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
 
-FunctionCall := '(' [ExpressionStatement] (',' ExpressionStatement)*')' 
+FunctionCall := '(' [Identifier] (',' Identifier)*')' 
 
 UnaryExpression := Negation
 
