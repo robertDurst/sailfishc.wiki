@@ -69,7 +69,6 @@ Expression := NewExpression |
               PrimaryExpression 
 
 NewExpression := New 
-
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
