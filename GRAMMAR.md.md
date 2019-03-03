@@ -32,9 +32,11 @@ GeneralDecleration := 'dec' GeneralDefinition
 GeneralDefinition := ListDefinition | 
                      DictionaryDefinition | 
                      NewVariableDefinition 
+
 ListDefinition := 'list' Identifier '<[' Typename ']>' '=' Expression 
 DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' '=' Expression
 NewVariableDefinition := Variable '=' Expression 
+
 Variable := TypeName Identifier 
 
 UserDefinedTypeDefinition := 'Cat' UserDefinedTypeAttributes [UserDefinedTypeMethods] 
@@ -62,7 +64,6 @@ Expression := NewExpression |
               UnaryExpression |
               BinaryExpression |
               
-
 NewExpression := New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
