@@ -52,6 +52,7 @@ Statement := IfStatement |
              ReturnStatement | 
              GeneralDecleration |
              ExpressionStatement
+
 IfStatement := 'if' GroupingExpression Block 'else' Block 
 ExpressionStatement := BinaryExpression
 ReturnStatement := 'return' Expression 
@@ -119,10 +120,5 @@ Decimal := [0-9]+.[0-9]+
 StringLiteral := "' ([^"\r\n\] | '\' .)* '"' 
 ByteLiteral := [a-zA-Z] or other special chars
 Identifier := [a-zA-Z] [a-zA-Z_0-9]* 
-Typename := 'bool' | 
-            'str' | 
-            'int' | 
-            'flt' | 
-            'void' |
-            Identifier
+Typename := Identifier
 ```
