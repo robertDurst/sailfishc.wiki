@@ -30,8 +30,8 @@ GeneralDecleration := 'dec' GeneralDefinition
 GeneralDefinition := ListDefinition | 
                      DictionaryDefinition | 
                      NewVariableDefinition 
-ListDefinition := 'list' Identifier '=' Expression 
-DictionaryDefinition := ''dictionary' Identifier '=' Expression
+ListDefinition := 'list' Identifier '<[' Typename ']>' '=' Expression 
+DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' '=' Expression
 NewVariableDefinition := Variable '=' Expression 
 Variable := TypeName Identifier 
 
