@@ -52,7 +52,7 @@ Statement := IfStatement |
              ReturnStatement | 
              GeneralDecleration |
              ExpressionStatement
-IfStatement := 'if' Expression Block 'else' Block 
+IfStatement := 'if' GroupingExpression Block 'else' Block 
 ExpressionStatement := BinaryExpression
 ReturnStatement := 'return' Expression 
 
