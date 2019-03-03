@@ -10,7 +10,6 @@ Source := SourcePart*
 SourcePart := ExportDefinition | 
               FunctionDefinition |
               GeneralDecleration | 
-              UserDefinedTypeDefinition | 
               InitialExecutionBody 
 
 ExportDefinition := 'exp' Exportable 
@@ -38,10 +37,6 @@ DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>'
 NewVariableDefinition := Variable '=' ExpressionStatement 
 
 Variable := TypeName Identifier 
-
-UserDefinedTypeDefinition := 'Cat' UserDefinedTypeAttributes [UserDefinedTypeMethods] 
-UserDefinedTypeAttributes := Identifier '{' Variable* '}' 
-UserDefinedTypeMethods := 'Cfn' Identifier '{' FunctionDefinition* '}' 
 
 InitialExecutionBody := 'start' 'Block 
 
@@ -78,7 +73,6 @@ ExpressionOnlyStatement := Expression
 Expression := NewExpression | 
               ArrayExpression | 
               GroupingExpression | 
-              MemberAccess | 
               FunctionCall | 
               UnaryExpression |
               PrimaryExpression
@@ -90,11 +84,6 @@ UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}'
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
 GroupingExpression := '|' ExpressionStatement* '|'
-
-MemberAccess := AttributeAccess | 
-                MethodAccess 
-AttributeAccess := '.' Identifier 
-MethodAccess := '...' Identifier FunctionCall
 
 FunctionCall := '(' [Identifier] (',' Identifier)*')' 
 
