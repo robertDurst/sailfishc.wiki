@@ -80,8 +80,6 @@ Expression := NewExpression |
 NewExpression := New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
-UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
-
 ArrayExpression := '[' Expression (',' Expression)* ']' 
 GroupingExpression := '|' ExpressionStatement* '|'
 
