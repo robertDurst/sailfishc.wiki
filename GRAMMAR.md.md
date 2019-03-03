@@ -62,7 +62,7 @@ Expression := NewExpression |
               MemberAccess | 
               FunctionCall | 
               UnaryExpression |
-              BinaryExpression |
+              BinaryExpression
               
 NewExpression := New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
@@ -89,7 +89,7 @@ BinaryExpression := Exponentiation |
                     Equivalence |
                     LogicalComparison |
                     Assignment |
-                    PrimaryExpression |
+                    PrimaryExpression
 
 Exponentiation := Expression '**' Expression
 MultDivMod := Expression ['*' | '/' | '%'] Expression
