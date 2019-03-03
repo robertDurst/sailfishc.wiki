@@ -57,18 +57,9 @@ Expression := NewExpression |
               GroupingExpression | 
               MemberAccess | 
               FunctionCall | 
+              UnaryExpression |
               BinaryExpression |
-              UnaryExpression 
-              '!' Expression | 
-              '**' Expression | 
-              ('*' | '/' | '%') Expression | 
-              ('+' | '-') Expression | 
-              ('>' | '<' | '>=' | '<=') Expression | 
-              ('==' | '!=') Expression| 
-              'and' Expression | 
-              'or' Expression | 
-              Assignment | 
-              PrimaryExpression 
+              
 
 NewExpression := New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
