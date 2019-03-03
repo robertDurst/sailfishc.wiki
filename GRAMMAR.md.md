@@ -62,7 +62,8 @@ BinaryExpression := Exponentiation |
                     Comparison |
                     Equivalence |
                     LogicalComparison |
-                    Assignment 
+                    Assignment |
+                    ExpressionOnlyStatement
 
 Exponentiation := Expression '**' Expression
 MultDivMod := Expression ['*' | '/' | '%'] Expression
@@ -71,6 +72,7 @@ Comparison := Expression ['<', '<=', '>', '>='] Expression
 Equivalence := Expression ['!=', '=='] Expression
 LogicalComparison := Expression ['and' | 'or'] Expression
 Assignment := Expression '=' Expression
+ExpressionOnlyStatement := Expression
 
 Expression := NewExpression | 
               ArrayExpression | 
