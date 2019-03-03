@@ -54,9 +54,11 @@ ReturnStatement := 'return' Expression
 
 Expression := NewExpression | 
               ArrayExpression | 
-              BinaryExpression | 
+              GroupingExpression | 
               MemberAccess | 
               FunctionCall | 
+              BinaryExpression |
+              UnaryExpression 
               '!' Expression | 
               '**' Expression | 
               ('*' | '/' | '%') Expression | 
@@ -74,7 +76,7 @@ New := ListLiteral | DictionaryLiteral | UserDefinedType
 UserDefinedType := identifier'{' [DictionaryItem (',' DictionaryItem)] '}' 
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
-BinaryExpression := '|' Expression* '|'
+GroupingExpression := '|' Expression* '|'
 
 MemberAccess := AttributeAccess | 
                 MethodAccess 
@@ -82,9 +84,28 @@ AttributeAccess := '.' Identifier MethodAccess := '...' Identifier FunctionCall
 
 FunctionCall := '(' [Expression] (',' Expression)*')' 
 
-Assignment := '=' Expression
+UnaryExpression := Negation
 
-PrimaryExpression := Primary 
+Negation := '!' Expression
+
+BinaryExpression := Exponentiation |
+                    MultDivMod |
+                    Arithmetic |
+                    Comparison |
+                    Equivalence |
+                    LogicalComparison |
+                    Assignment |
+                    PrimaryExpression |
+
+Exponentiation := Expression '**' Expression
+MultDivMod := Expression ['*' | '/' | '%'] Expression
+Arithmetic := Expression ['+' | '-'] Expression
+Comparison := Expression ['<', '<=', '>', '>='] Expression
+Equivalence := Expression ['!=', '=='] Expression
+LogicalComparison := Expression ['and' | 'or'] Expression
+Assignment := Expression '=' Expression
+PrimaryExpression := Primary
+
 Primary := BooleanLiteral | 
            NumberLiteral | 
            StringLiteral | 
