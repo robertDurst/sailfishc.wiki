@@ -59,6 +59,7 @@ BinaryExpression := Exponentiation |
                     Equivalence |
                     LogicalComparison |
                     Assignment |
+                    FunctionCall |
                     ExpressionOnlyStatement
 
 Exponentiation := Expression '**' Expression
@@ -68,12 +69,12 @@ Comparison := Expression ['<', '<=', '>', '>='] Expression
 Equivalence := Expression ['!=', '=='] Expression
 LogicalComparison := Expression ['and' | 'or'] Expression
 Assignment := Expression '=' Expression
+FunctionCall := Expression '(' [Identifier] (',' Identifier)*')' 
 ExpressionOnlyStatement := Expression
 
 Expression := NewExpression | 
               ArrayExpression | 
               GroupingExpression | 
-              FunctionCall | 
               UnaryExpression |
               PrimaryExpression
               
@@ -82,8 +83,6 @@ New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
 GroupingExpression := '|' ExpressionStatement* '|'
-
-FunctionCall := '(' [Identifier] (',' Identifier)*')' 
 
 UnaryExpression := Negation
 
