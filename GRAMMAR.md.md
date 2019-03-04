@@ -72,8 +72,7 @@ Assignment := Expression '=' Expression
 FunctionCall := Expression '(' [Identifier] (',' Identifier)*')' 
 ExpressionOnlyStatement := Expression
 
-Expression := NewExpression | 
-              ArrayExpression | 
+Expression := ArrayExpression | 
               GroupingExpression | 
               UnaryExpression |
               PrimaryExpression
