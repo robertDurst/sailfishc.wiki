@@ -32,8 +32,8 @@ GeneralDefinition := ListDefinition |
                      DictionaryDefinition | 
                      NewVariableDefinition 
 
-ListDefinition := 'list' Identifier '<[' Typename ']>' Expression 
-DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' Expression
+ListDefinition := 'list' Identifier '<[' Typename ']>' NewExpression 
+DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' NewExpression
 NewVariableDefinition := Variable '=' ExpressionStatement 
 
 Variable := TypeName Identifier 
