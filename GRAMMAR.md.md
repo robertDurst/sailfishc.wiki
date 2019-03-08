@@ -43,8 +43,6 @@ UserDefinedTypeDefinition := 'Cat' UserDefinedTypeAttributes UserDefinedTypeMeth
 UserDefinedTypeAttributes := Identifier '{' Variable '}'
 UserDefinedTypeMethods := 'Cfn' Identifier '{' FunctionDefinition '}'
 
-UserDefinedType := Identifier '{' [DictionaryItem (',' DictionaryItem)*] '}'
-
 InitialExecutionBody := 'start' 'Block 
 
 Block := '{' Statement* '}' 
@@ -111,8 +109,12 @@ BooleanLiteral := 'true' |
                   'false' 
 DictionaryLiteral := '{' [DictionaryItem (',' DictionaryItem)] '}' 
 DictionaryItem := Identifier ':' Identifier 
+
 ListLiteral := '[' [ListItem (',' ListItem)] ']' 
 ListItem := Identifier 
+
+UserDefinedType := Identifier '{' [DictionaryItem (',' DictionaryItem)*] '}'
+
 NumberLiteral := Integer | Decimal 
 Integer := [0-9]+ 
 Decimal := [0-9]+.[0-9]+ 
