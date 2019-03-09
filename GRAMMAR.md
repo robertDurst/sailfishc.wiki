@@ -84,7 +84,7 @@ Expression := NewExpression |
               UnaryExpression |
               PrimaryExpression
               
-NewExpression := New 
+NewExpression := 'new' New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
