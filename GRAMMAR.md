@@ -108,7 +108,7 @@ Primary := BooleanLiteral |
 BooleanLiteral := 'true' | 
                   'false' 
 DictionaryLiteral := '{' [DictionaryItem (',' DictionaryItem)] '}' 
-DictionaryItem := Identifier ':' Primary 
+DictionaryItem := Primary ':' Primary 
 
 ListLiteral := '[' [ListItem (',' ListItem)] ']' 
 ListItem := Primary 
