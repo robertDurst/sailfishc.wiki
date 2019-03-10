@@ -35,7 +35,10 @@ GeneralDefinition := ListDefinition |
 
 ListDefinition := 'list' Identifier '<[' Typename ']>' NewExpression 
 DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' NewExpression
-NewVariableDefinition := Variable '=' ExpressionStatement 
+NewUDTDefinition := Variable '=' NewExpression 
+
+NewExpression := 'new' New 
+New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 Variable := TypeName Identifier 
 
@@ -78,14 +81,10 @@ Assignment := Expression '=' Expression
 FunctionCall := Expression '(' [Identifier] (',' Identifier)*')' 
 ExpressionOnlyStatement := Expression
 
-Expression := NewExpression |
-              ArrayExpression | 
+Expression := ArrayExpression |
               GroupingExpression | 
-              UnaryExpression |
-              PrimaryExpression
-              
-NewExpression := 'new' New 
-New := ListLiteral | DictionaryLiteral | UserDefinedType
+              UnaryExpression | 
+              PrimaryExpression              
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
 GroupingExpression := '|' ExpressionStatement* '|'
