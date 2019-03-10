@@ -31,7 +31,7 @@ Output := Typename
 GeneralDecleration := 'dec' GeneralDefinition 
 GeneralDefinition := ListDefinition | 
                      DictionaryDefinition | 
-                     NewVariableDefinition 
+                     NewUDTDefinition 
 
 ListDefinition := 'list' Identifier '<[' Typename ']>' NewExpression 
 DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' NewExpression
