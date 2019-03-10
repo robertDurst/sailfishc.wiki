@@ -31,14 +31,13 @@ Output := Typename
 GeneralDecleration := 'dec' GeneralDefinition 
 GeneralDefinition := ListDefinition | 
                      DictionaryDefinition | 
-                     NewUDTDefinition 
+                     NewUDTDefinition |
+                     PrimitiveDefinition
 
 ListDefinition := 'list' Identifier '<[' Typename ']>' NewExpression 
 DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' NewExpression
 NewUDTDefinition := Variable '=' NewExpression 
-
-NewExpression := 'new' New 
-New := ListLiteral | DictionaryLiteral | UserDefinedType
+PrimitiveDefinition := Variable '=' ExpressionStatement
 
 Variable := TypeName Identifier 
 
@@ -81,10 +80,14 @@ Assignment := Expression '=' Expression
 FunctionCall := Expression '(' [Identifier] (',' Identifier)*')' 
 ExpressionOnlyStatement := Expression
 
-Expression := ArrayExpression |
+Expression := NewExpression |
+              ArrayExpression |
               GroupingExpression | 
               UnaryExpression | 
               PrimaryExpression              
+
+NewExpression := 'new' New 
+New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
 GroupingExpression := '|' ExpressionStatement* '|'
