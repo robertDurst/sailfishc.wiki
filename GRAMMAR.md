@@ -94,7 +94,7 @@ GroupingExpression := '|' ExpressionStatement* '|'
 
 MemberAccess := AttributeAccess | MethodAccess
 AttributeAccess := Expression '.' Identifier
-MethodAccess := Expression '...' Identifier FunctionCall
+MethodAccess := Expression '...' Identifier ExpressionStatement
 
 UnaryExpression := Negation
 
