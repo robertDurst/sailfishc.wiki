@@ -1,0 +1,4 @@
+A document for keeping track of certain design decisions that might be lost or forgotten:
+* UDT's do not need to be fully initialized, uninitialized properties are zeroed out
+* Can have multiple returns
+* If void is a input or output, can only have one
