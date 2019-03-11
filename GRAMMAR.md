@@ -20,12 +20,11 @@ Exportable := FunctionDefinition |
 FunctionDefinition := FunctionName FunctionInput FunctionOutput FunctionBody 
 FunctionName := 'fun' Identifier 
 FunctionInput := '<-' InputList 
-FunctionOutput := '->' OutputList 
+FunctionOutput := '->' Output 
 FunctionBody := Block 
 
 InputList := Input (',' Input)* 
-Input := Variable 
-OutputList := Output (',' Output)* 
+Input := Variable  
 Output := Typename 
 
 GeneralDecleration := 'dec' GeneralDefinition 
@@ -37,7 +36,7 @@ GeneralDefinition := ListDefinition |
 ListDefinition := 'list' Identifier '<[' Typename ']>' NewExpression 
 DictionaryDefinition := ''dictionary' Identifier '<[' Typename ':' Typename ']>' NewExpression
 NewUDTDefinition := Variable '=' NewExpression 
-PrimitiveDefinition := Variable '=' ExpressionStatement
+PrimitiveDefinition := Variable '=' BinaryExpression
 
 Variable := TypeName Identifier 
 
@@ -53,10 +52,9 @@ Statement := IfStatement |
              Block | 
              ReturnStatement | 
              GeneralDecleration |
-             ExpressionStatement
+             BinaryExpression
 
 IfStatement := 'if' GroupingExpression Block 'else' Block 
-ExpressionStatement := BinaryExpression
 ReturnStatement := 'return' Expression 
 
 BinaryExpression := Exponentiation |
@@ -88,11 +86,11 @@ NewExpression := 'new' New
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
 ArrayExpression := '[' Expression (',' Expression)* ']' 
-GroupingExpression := '|' ExpressionStatement* '|'
+GroupingExpression := '|' BinaryExpression* '|'
 
 MemberAccess := AttributeAccess | MethodAccess
 AttributeAccess := Expression '.' Identifier
-MethodAccess := Expression '...' Identifier ExpressionStatement
+MethodAccess := Expression '...' Identifier BinaryExpression
 
 UnaryExpression := Negation
 
