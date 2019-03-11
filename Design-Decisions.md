@@ -4,3 +4,4 @@ A document for keeping track of certain design decisions that might be lost or f
 * If void is a input or output, can only have one
 * No byte literals
 * Expressions are left associated with no user controlled ordering
+* No negations in groupings (even though this make sense)
