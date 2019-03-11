@@ -5,4 +5,4 @@ A document for keeping track of certain design decisions that might be lost or f
 * No byte literals
 * Expressions are left associated with no user controlled ordering
 * No negations in groupings (even though this make sense)
-* Cannot have a return statement in a block expected to return void
+* Cannot have a return statement in a block expected to return void aka no empty returns
