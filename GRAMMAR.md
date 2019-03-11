@@ -66,8 +66,6 @@ BinaryExpression := Exponentiation |
                     Equivalence |
                     LogicalComparison |
                     Assignment |
-                    FunctionCall |
-                    MemberAccess
                     ExpressionOnlyStatement
 
 Exponentiation := Expression '**' Expression
@@ -105,7 +103,10 @@ PrimaryExpression := Primary
 Primary := BooleanLiteral | 
            NumberLiteral | 
            StringLiteral | 
-           Identifier 
+           Identifier |
+           MethodAccess |
+           AttributeAccess |
+           FunctionCall
 
 BooleanLiteral := 'true' | 
                   'false' 
