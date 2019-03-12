@@ -9,11 +9,7 @@
 Start := Source 
 Source := SourcePart* 
 
-SourcePart := ExportDefinition | 
-              FunctionDefinition |
-              GeneralDecleration | 
-              UserDefinedTypeDefinition |
-              InitialExecutionBody 
+SourcePart := ExportDefinition | FunctionDefinition | GeneralDecleration | InitialExecutionBody | UserDefinedTypeDefinition
 
 ExportDefinition := 'exp' Exportable 
 Exportable := FunctionDefinition | 
@@ -41,32 +37,22 @@ NewUDTDefinition := Variable '=' NewExpression
 PrimitiveDefinition := Variable '=' BinaryExpression
 
 Variable := TypeName Identifier 
+Typename := Identifier
+
+InitialExecutionBody := 'start' 'Block 
 
 UserDefinedTypeDefinition := 'Cat' UserDefinedTypeAttributes UserDefinedTypeMethods
 UserDefinedTypeAttributes := Identifier '{' Variable '}'
 UserDefinedTypeMethods := 'Cfn' Identifier '{' FunctionDefinition '}'
 
-InitialExecutionBody := 'start' 'Block 
-
 Block := '{' Statement* '}' 
 
-Statement := IfStatement | 
-             Block | 
-             ReturnStatement | 
-             GeneralDecleration |
-             BinaryExpression
+Statement := IfStatement | Block | ReturnStatement | GeneralDecleration | BinaryExpression
 
 IfStatement := 'if' GroupingExpression Block 'else' Block 
 ReturnStatement := 'return' Expression 
 
-BinaryExpression := Exponentiation |
-                    MultDivMod |
-                    Arithmetic |
-                    Comparison |
-                    Equivalence |
-                    LogicalComparison |
-                    Assignment |
-                    ExpressionOnlyStatement
+BinaryExpression := Exponentiation | MultDivMod | Arithmetic | Comparison | Equivalence | LogicalComparison | Assignment | ExpressionOnlyStatement
 
 Exponentiation := Expression '**' Expression
 MultDivMod := Expression ['*' | '/' | '%'] Expression
@@ -98,18 +84,10 @@ Negation := '!' Expression
 
 PrimaryExpression := Primary
 
-Primary := BooleanLiteral | 
-           NumberLiteral | 
-           StringLiteral | 
-           Identifier |
-           MethodAccess |
-           AttributeAccess |
-           FunctionCall |
-           ListLiteral |
-           DictionaryLiteral
+Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier | MethodAccess | AttributeAccess | FunctionCall | ListLiteral | DictionaryLiteral
 
-BooleanLiteral := 'true' | 
-                  'false' 
+BooleanLiteral := 'true' | 'false'
+
 DictionaryLiteral := '{' [DictionaryItem (',' DictionaryItem)] '}' 
 DictionaryItem := Primary ':' Primary 
 
@@ -124,5 +102,4 @@ Decimal := [0-9]+.[0-9]+
 StringLiteral := "' ([^"\r\n\] | '\' .)* '"' 
 ByteLiteral := [a-zA-Z] or other special chars
 Identifier := [a-zA-Z] [a-zA-Z_0-9]* 
-Typename := Identifier
 ```
