@@ -3,6 +3,8 @@
 
 **Update 3/3/19:** Still WIP as it becomes clear that, in attempt to write the TypeChecker, some of the previous grammar was nonsensical.
 
+**Update 3/11/19:** Seriously major changes since implementing semantic analysis. Going into code generation, I believe this should be very close to finalized for 0.1.0.
+
 ```
 Start := Source 
 Source := SourcePart* 
@@ -77,7 +79,6 @@ FunctionCall := Expression '(' [Identifier] (',' Identifier)*')'
 ExpressionOnlyStatement := Expression
 
 Expression := NewExpression |
-              ArrayExpression |
               GroupingExpression | 
               UnaryExpression | 
               PrimaryExpression              
@@ -85,12 +86,11 @@ Expression := NewExpression |
 NewExpression := 'new' New 
 New := ListLiteral | DictionaryLiteral | UserDefinedType
 
-ArrayExpression := '[' Expression (',' Expression)* ']' 
-GroupingExpression := '|' BinaryExpression* '|'
+GroupingExpression := '|' BinaryExpression '|'
 
 MemberAccess := AttributeAccess | MethodAccess
-AttributeAccess := Expression '.' Identifier
-MethodAccess := Expression '...' Identifier BinaryExpression
+AttributeAccess := Identifier '.' Identifier
+MethodAccess := Identifier '...' Identifier FunctionCall
 
 UnaryExpression := Negation
 
@@ -104,7 +104,9 @@ Primary := BooleanLiteral |
            Identifier |
            MethodAccess |
            AttributeAccess |
-           FunctionCall
+           FunctionCall |
+           ListLiteral |
+           DictionaryLiteral
 
 BooleanLiteral := 'true' | 
                   'false' 
