@@ -5,6 +5,8 @@
 
 **Update 3/11/19:** Seriously major changes since implementing semantic analysis. Going into code generation, I believe this should be very close to finalized for 0.1.0.
 
+**Update 3/13/19:** Adding some new features that logically make sense for 0.1.0, but whose absence was not realized until the actually writing of some sailfish code.
+
 ```
 Start := Source 
 Source := SourcePart* 
