@@ -49,7 +49,7 @@ Block := '{' Statement* '}'
 
 Statement := IfStatement | Block | ReturnStatement | GeneralDecleration | BinaryExpression
 
-IfStatement := 'if' GroupingExpression Block 'else' Block 
+IfStatement := 'if' GroupingExpression Block 'else' Statement  **Statement can only be a return, block, or if** 
 ReturnStatement := 'return' Expression 
 
 BinaryExpression := Exponentiation | MultDivMod | Arithmetic | Comparison | Equivalence | LogicalComparison | Assignment | ExpressionOnlyStatement
