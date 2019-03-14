@@ -13,11 +13,7 @@
 Start := Source 
 Source := SourcePart* 
 
-SourcePart := ExportDefinition | FunctionDefinition | GeneralDecleration | InitialExecutionBody | UserDefinedTypeDefinition
-
-ExportDefinition := 'exp' Exportable 
-Exportable := FunctionDefinition | 
-              GeneralDecleration 
+SourcePart := FunctionDefinition | GeneralDecleration | InitialExecutionBody | UserDefinedTypeDefinition
 
 FunctionDefinition := FunctionName FunctionInput FunctionOutput FunctionBody 
 FunctionName := 'fun' Identifier 
