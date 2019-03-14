@@ -96,7 +96,8 @@ DictionaryItem := Primary ':' Primary
 ListLiteral := '[' [ListItem (',' ListItem)] ']' 
 ListItem := Primary 
 
-UserDefinedType := Identifier '{' [DictionaryItem (',' DictionaryItem)*] '}'
+UserDefinedType := Identifier '{' [UDTitem (',' UDTitem)*] '}'
+UDTitem := Identifier : Primary
 
 NumberLiteral := Integer | Decimal 
 Integer := [0-9]+ 
