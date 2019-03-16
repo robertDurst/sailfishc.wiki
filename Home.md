@@ -10,6 +10,7 @@ Welcome to the sailfish wiki!
  * [Initial Execution Body](#initial-execution-body)
 3. [Language Internals](#language-internals)
  * [Grammar](#grammar)
+ * [Design Decisions](#design-decisions)
 
 ## Overview
 
@@ -24,6 +25,14 @@ Welcome to the sailfish wiki!
 ### User Defined types
 
 ### Initial Execution Body
+
+Since this is a C-like language (sorry to all my LISP loving friends!), there must be a *main* function of sorts. Instead of a function named main, there is a start keyword followed by a block. An example for hello world looks a bit like this:
+
+```
+start {
+    display_str("Hello World!\n")
+}
+```
 
 ## Language Internals
 
