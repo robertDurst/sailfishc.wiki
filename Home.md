@@ -18,11 +18,10 @@ Welcome to the sailfish wiki!
  * [Design Decisions](#design-decisions)
 5. [Road map](#road-map)
 6. [Version History](#version-history)
- * [0.0.1 - Dorsalfin](#0.0.1-dorsalfin)
 
 ## Overview
 
-Sailfish is an experimental, procedural language with a hint of OOD by way of structural pseudoclasses. It is currently compiled and then transpiled to C. Its development was largely motivated from parts of Python, Rust, Haskell, and Go.
+Sailfish is an experimental, procedural language with a hint of OOD by way of structural pseudoclasses. It is currently compiled and then transpiled to C. Its development was largely motivated from parts of Python, Rust, Haskell, and Go. There is a standard library, which is, at this time, backend specific. Thus for now, the documentation lives in the code.
 
 ## The Basics
 
@@ -357,10 +356,10 @@ This is a list of certain design decisions that might be lost or forgotten:
 ## Road Map
 Below is the proposed road map for the development of the Sailfish Programing language. It is liable to change and only extended to the end of the 2018-2019 academic year.
 
-* **Semantic Analysis** (sailfishc 0.1.0) - *3/12*  -- **[Finished 3/12]**
-* **Code Generation** (sailfishc 0.1.0) - *3/23* -- **[finished 3/16]**
+* **Semantic Analysis** (sailfishc 0.1.0 dorsalfin) - *3/12*  -- **[Finished 3/12]**
+* **Code Generation** (sailfishc 0.1.0 dorsalfin) - *3/23* -- **[finished 3/16]**
 
 ## Version History
 ### 0.1.0 - Dorsalfin
-**Release:** TBA, currently a WIP <br>
-**Description:** this initial release of Sailfish will rely on the sailfishc compiler. It will be very bare bones with some feature likely to be dropped before the transition to a bootstrapped compilation process. For example, this version has no looping, no elif branching, no switch statements, and no file importing/linking. Thus, there will likely be an 0.2.0 and maybe even an 0.3.0 release before any non-trivial code can be written and compiled in sailfish.
+**Release:** 3/16/19
+**Description:** this initial release is a sort of limited mvp. It will have a complete frontend and a backend that transpiles to c, but it will not allow for the development of very complex programs. Particularly, it will not include any collections, any importing, and a limited standard library.
