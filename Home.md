@@ -6,6 +6,7 @@ Welcome to the sailfish wiki!
  * [Primitives](#primitives)
  * [Variable Declarations](#variable-declarations)
  * [Functions](#functions)
+ * [Control Flow](#control-flow)
  * [User Defined Types (UDTs)](#user-defined-types)
  * [Initial Execution Body](#initial-execution-body)
 3. [Language Internals](#language-internals)
@@ -18,11 +19,68 @@ Welcome to the sailfish wiki!
 
 ### Primitives
 
+There are four built in primitives:
+* integer (int)
+* float (flt)
+* string (str)
+* boolean (bool)
+
 ### Variable Declarations
+
+To declare a variable, follow this structure:
+```
+dec TYPE VAR_NAME = VALUE
+``` 
+
+**NOTE:** For structures, this is a bit different. Keep reading to learn how!
 
 ### Functions
 
+Functions in sailfish are basically what you'd expect with some syntactic ~frosting~ sugar. There are a few rules you must follow when defining a function:
+* include a name
+* at least one input and output
+* only one `void` per input/output
+* only one output
+
+Here is the structure of a function definition:
+```
+fun foo
+<- int input_one, flt input_two // inputs
+-> void // output
+{
+    // do something coold
+}
+```
+Since there are no loops (**yet?!?**) in sailfish, you must use functions and recursion quite frequently. How functional!
+
+### Control Flow
+
+The basis of control flow in sailfish is the if statement. These are as one may expect in C, with multiple branches being designated with if - else if - else. One oddity is the way of expressing conditionals. Conditionals rely on something named a **grouping expression**. Grouping expressions are sort of like parenthesis, but only can contain a single expression that must result in a boolean. Otherwise everything is left associative. How ~annoying~ cool, am i rite?
+
+Example:
+```
+if | true == false == | 1 < 2 | | {}
+else {}
+``` 
+
 ### User Defined types
+
+These are the core parts of the sailfish language. UDT's in sailfish are based on the structures of rust. If you are coming from a more OOD type of programming style, think of these like structures with methods and no inheritance. 
+
+UDT's have two parts. The first part is where attributes are defined, sort of like a normal struct, and the second part is where the methods are defined. Here is the basic structure:
+```
+Cat NAME {
+   int attribute_one
+   flt attribute_two
+}
+
+Cfn NAME {
+   fun Foo
+   <- int i
+   -> void
+   { }
+}
+```
 
 ### Initial Execution Body
 
