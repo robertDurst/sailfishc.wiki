@@ -16,6 +16,9 @@ Welcome to the sailfish wiki!
 4. [Language Internals](#language-internals)
  * [Grammar](#grammar)
  * [Design Decisions](#design-decisions)
+5. [Road map](#road-map)
+6. [Version History](#version-history)
+ * [0.0.1 - Dorsalfin](#0.0.1-dorsalfin]
 
 ## Overview
 
@@ -351,3 +354,13 @@ This is a list of certain design decisions that might be lost or forgotten:
 * Can only assign to identifiers and attribute accessors
 * Even if nested returns in if statement or nested bodies, still need one at the end
 
+## Road Map
+Below is the proposed road map for the development of the Sailfish Programing language. It is liable to change and only extended to the end of the 2018-2019 academic year.
+
+* **Semantic Analysis** (sailfishc 0.1.0) - *3/12*  -- **[Finished 3/12]**
+* **Code Generation** (sailfishc 0.1.0) - *3/23* -- **[finished 3/16]**
+
+## Version History
+### 0.1.0 - Dorsalfin
+**Release:** TBA, currently a WIP <br>
+**Description:** this initial release of Sailfish will rely on the sailfishc compiler. It will be very bare bones with some feature likely to be dropped before the transition to a bootstrapped compilation process. For example, this version has no looping, no elif branching, no switch statements, and no file importing/linking. Thus, there will likely be an 0.2.0 and maybe even an 0.3.0 release before any non-trivial code can be written and compiled in sailfish.
