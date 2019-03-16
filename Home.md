@@ -361,5 +361,5 @@ Below is the proposed road map for the development of the Sailfish Programing la
 
 ## Version History
 ### 0.1.0 - Dorsalfin
-**Release:** 3/16/19
+**Release:** 3/16/19 <br>
 **Description:** this initial release is a sort of limited mvp. It will have a complete frontend and a backend that transpiles to c, but it will not allow for the development of very complex programs. Particularly, it will not include any collections, any importing, and a limited standard library.
