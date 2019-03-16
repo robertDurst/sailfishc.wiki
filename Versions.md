@@ -1,3 +1,0 @@
-## 0.1.0
-**Release:** TBA, currently a WIP <br>
-**Description:** this initial release of Sailfish will rely on the sailfishc compiler. It will be very bare bones with some feature likely to be dropped before the transition to a bootstrapped compilation process. For example, this version has no looping, no elif branching, no switch statements, and no file importing/linking. Thus, there will likely be an 0.2.0 and maybe even an 0.3.0 release before any non-trivial code can be written and compiled in sailfish.
