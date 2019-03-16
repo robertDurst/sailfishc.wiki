@@ -18,7 +18,7 @@ Welcome to the sailfish wiki!
  * [Design Decisions](#design-decisions)
 5. [Road map](#road-map)
 6. [Version History](#version-history)
- * [0.0.1 - Dorsalfin](#0.0.1-dorsalfin]
+ * [0.0.1 - Dorsalfin](#0.0.1-dorsalfin)
 
 ## Overview
 
