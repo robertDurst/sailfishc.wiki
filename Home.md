@@ -19,6 +19,8 @@ Welcome to the sailfish wiki!
 
 ## Overview
 
+Sailfish is an experimental, procedural language with a hint of OOD by way of structural pseudoclasses. It is currently compiled and then transpiled to C. Its development was largely motivated from parts of Python, Rust, Haskell, and Go.
+
 ## The Basics
 
 ### Primitives
