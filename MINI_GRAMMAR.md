@@ -9,6 +9,8 @@
 
 **Update 3/14/19:** Simplified grammar to wrap head around a smaller subset to clean up codebase and ensure all is properly working before moving on.
 
+**Update 3/17/19:** Version freeze. 0.1.0 Dorsalfin released.
+
 ```
 Start := Source 
 Source := SourcePart* 
@@ -69,8 +71,9 @@ New := UserDefinedType
 
 GroupingExpression := '|' BinaryExpression '|'
 
-MemberAccess := AttributeAccess | MethodAccess
+MemberAccess := AttributeAccess | AttributeMethodAccess | MethodAccess
 AttributeAccess := Identifier '.' Identifier
+AttributeMethodAccess := AttributeAccess '...' Identifier FunctionCall
 MethodAccess := Identifier '...' Identifier FunctionCall
 
 UnaryExpression := Negation
