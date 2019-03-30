@@ -26,10 +26,11 @@ Statement := TreeStatement | ReturnStatement | ExpressionStatement
 
 TreeStatement := '(' BranchStatement+ ')'
 BranchStatement := '(' GroupingExpression Block ')'
+GroupingExpression := '|' Expression '|'
 ReturnStatement := 'return' Expression 
 ExpressionStatement := Expression 
 
-Expression := Exponentiation | MultDivMod | Arithmetic | Comparison | Equivalence | LogicalComparison | Assignment | ParenthesisExpression | ExpressionOnlyStatement
+Expression := Exponentiation | MultDivMod | Arithmetic | Comparison | Equivalence | LogicalComparison | Assignment | ParenthesisExpression | ExpressionOnlyStatement NewExpression | UnaryExpression | PrimaryExpression 
 
 Exponentiation := '**' Expression
 MultDivMod := ['*' | '/' | '%'] Expression
@@ -42,29 +43,19 @@ Assignment := '=' Expression
 FunctionCall := Identifier '(' [Identifier] (',' Identifier)*')' 
 ParentheisExpression := '(' Expression ')'
 ExpressionOnlyStatement := Expression
-
-Expression := NewExpression |
-              GroupingExpression | 
-              UnaryExpression | 
-              PrimaryExpression              
-
 NewExpression := 'new' New 
 New := UserDefinedType
+UnaryExpression := Negation
+PrimaryExpression := Primary
 
-GroupingExpression := '|' Expression '|'
+Negation := '!' Expression
+
+Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier | MethodAccess | AttributeAccess | FunctionCall
 
 MemberAccess := AttributeAccess | AttributeMethodAccess | MethodAccess
 AttributeAccess := Identifier '.' Identifier
 AttributeMethodAccess := AttributeAccess '...' Identifier FunctionCall
 MethodAccess := Identifier '...' Identifier FunctionCall
-
-UnaryExpression := Negation
-
-Negation := '!' Expression
-
-PrimaryExpression := Primary
-
-Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier | MethodAccess | AttributeAccess | FunctionCall
 
 BooleanLiteral := 'true' | 'false'
 
