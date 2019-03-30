@@ -27,6 +27,7 @@ Statement := TreeStatement | ReturnStatement | ExpressionStatement
 TreeStatement := '(' BranchStatement+ ')'
 BranchStatement := '(' GroupingExpression Block ')'
 ReturnStatement := 'return' Expression 
+ExpressionStatement := Expression 
 
 Expression := Exponentiation | MultDivMod | Arithmetic | Comparison | Equivalence | LogicalComparison | Assignment | ParenthesisExpression | ExpressionOnlyStatement
 
