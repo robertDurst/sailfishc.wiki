@@ -51,7 +51,7 @@ Expression := NewExpression |
 NewExpression := 'new' New 
 New := UserDefinedType
 
-GroupingExpression := '|' BinaryExpression '|'
+GroupingExpression := '|' Expression '|'
 
 MemberAccess := AttributeAccess | AttributeMethodAccess | MethodAccess
 AttributeAccess := Identifier '.' Identifier
