@@ -22,7 +22,7 @@ UserDefinedTypeMethods := 'Ufn' Identifier '{' FunctionDefinition '}'
 
 Block := '{' Statement* '}' 
 
-Statement := TreeStatement | Block | ReturnStatement | GeneralDecleration | ExpressionStatement
+Statement := TreeStatement | ReturnStatement | ExpressionStatement
 
 TreeStatement := '(' BranchStatement+ ')'
 BranchStatement := '(' GroupingExpression Block ')'
