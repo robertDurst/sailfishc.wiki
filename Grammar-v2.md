@@ -50,7 +50,7 @@ PrimaryExpression := Primary
 
 Negation := '!' Expression
 
-Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier | MethodAccess | AttributeAccess | FunctionCall
+Primary := BooleanLiteral | NumberLiteral | StringLiteral | Identifier | MethodAccess | AttributeAccess | AttributeMethodAccess | FunctionCall
 
 MemberAccess := AttributeAccess | AttributeMethodAccess | MethodAccess
 AttributeAccess := Identifier '.' Identifier
