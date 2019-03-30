@@ -3,19 +3,13 @@
 Start := Source 
 Source := SourcePart* 
 
-SourcePart := FunctionDefinition | GeneralDecleration | InitialExecutionBody | UserDefinedTypeDefinition
+SourcePart := FunctionDefinition | InitialExecutionBody | UserDefinedTypeDefinition
 
 FunctionDefinition := '(' FunctionName FunctionInput FunctionOutput FunctionBody ')'
 FunctionName := 'fun' Identifier 
 FunctionInput := '(' Variable (',' Variable)* ')'
 FunctionOutput := '(' Typename ')' 
 FunctionBody := Block 
-
-GeneralDecleration := 'dec' GeneralDefinition 
-GeneralDefinition := NewUDTDefinition | PrimitiveDefinition
-
-NewUDTDefinition := Variable '=' NewExpression 
-PrimitiveDefinition := Variable '=' BinaryExpression
 
 Variable := TypeName Identifier 
 Typename := Identifier
