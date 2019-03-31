@@ -12,7 +12,7 @@ FunctionOutput := '(' Typename ')'
 FunctionBody := Block 
 
 Variable := TypeName Identifier 
-Typename := Identifier
+Type := Identifier
 
 InitialExecutionBody := 'start' 'Block 
 
