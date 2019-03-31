@@ -24,7 +24,7 @@ Block := '{' Statement* '}'
 
 Statement := TreeStatement | ReturnStatement | ExpressionStatement
 
-TreeStatement := '(' BranchStatement+ ')'
+TreeStatement := 'Tree' '(' BranchStatement+ ')'
 BranchStatement := '(' GroupingExpression Block ')'
 GroupingExpression := '|' Expression '|'
 ReturnStatement := 'return' Expression 
